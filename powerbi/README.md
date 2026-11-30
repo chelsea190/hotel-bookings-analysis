@@ -25,4 +25,4 @@ A 4-page interactive report built in Power BI Desktop. [Back to the project over
 
 ## How to open
 
-Download `Hotel_Booking_Data.pbix` from this folder and open it in [Power BI Desktop](https://www.microsoft.com/power-bi/desktop) (free).
+Download `Hotel_Booking_Data.pbix` from this folder and open it in [Power BI Desktop](https://app.powerbi.com/groups/me/reports/e8ba7352-e915-4f78-b7b0-293b3d35f711/e365e1ac69d5db35d059?experience) (free).
