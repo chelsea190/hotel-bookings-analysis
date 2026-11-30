@@ -64,6 +64,8 @@ SELECT
     b._loaded_at                                                AS loaded_at
 FROM raw.hotel_bookings b;
 
+CREATE UNIQUE INDEX ON staging.stg_bookings (booking_id);
+
 -- ---------- Countries ----------
 CREATE VIEW staging.stg_countries AS
 SELECT DISTINCT ON (country_code)          -- keep one row per code
