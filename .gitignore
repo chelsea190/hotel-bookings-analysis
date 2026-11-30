@@ -1,0 +1,16 @@
+# secrets
+.env
+
+# data files (too big, and not ours to republish)
+data/
+
+# logs and editor settings
+logs/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Excel and Power BI temp files
+~$*

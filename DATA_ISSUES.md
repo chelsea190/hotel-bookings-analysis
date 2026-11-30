@@ -27,3 +27,19 @@ This log lists every data problem found, what was done about it, and how it affe
 - **Revenue** = ADR × nights, for bookings that were not cancelled and have ADR ≥ 0.
 - **Cancellation rate** = cancelled bookings ÷ all bookings (no-shows count as not cancelled, as in the source `is_canceled` field).
 - **Lost revenue** = ADR × nights for cancelled bookings.
+
+## How the SQL pipeline handles these issues
+
+The same rules are applied in `sql/01_staging.sql`, so the database and the report agree:
+
+| Issue | Rule in staging | Column |
+|---|---|---|
+| Country missing (452) | Set to `UNK` ("Unknown") | `country_code` |
+| Children missing (4) | Set to 0 | `children` |
+| Agent missing | Left blank, plus a true/false flag | `agent_id`, `booked_via_agent` |
+| Negative ADR (1) | Kept, flagged, counted as 0 in revenue | `adr_status = 'Negative'` |
+| ADR over 1,000 (1) | Kept, flagged | `adr_status = 'Outlier'` |
+| Zero ADR (1,778) | Kept, flagged | `adr_status = 'Zero'` |
+| Duplicate country codes in the lookup | One row kept per code | `staging.stg_countries` |
+
+The warnings in `ops.v_data_tests` count these rows on every run, so a change in any of them is noticed.
