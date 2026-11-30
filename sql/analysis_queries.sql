@@ -1,3 +1,4 @@
+-- countries with the highest revenue not in the top 3
 with ranking_of_top_countries_by_revenue as (
     select c.country_name,coalesce(sum(f.room_revenue), 0) as total_revenue,
            rank() over (order by coalesce(sum(f.room_revenue), 0) desc) as revenue_rank
@@ -12,6 +13,7 @@ where revenue_rank <= 3
 order by revenue_rank
 ;
 
+-- market segments generating a revenue of less than 10000 pounds
 select
     m.channel_key,
     m.market_segment,
