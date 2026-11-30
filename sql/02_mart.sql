@@ -1,9 +1,9 @@
-DROP VIEW IF EXISTS mart.fact_bookings, mart.dim_date, mart.dim_hotel,
-  mart.dim_country, mart.dim_meal, mart.dim_channel,
-  mart.dim_room_type, mart.dim_booking_type CASCADE;
+DROP MATERIALIZED VIEW IF EXISTS mart.fact_bookings CASCADE;
+DROP VIEW IF EXISTS mart.dim_date, mart.dim_hotel, mart.dim_country, mart.dim_meal,
+  mart.dim_channel, mart.dim_room_type, mart.dim_booking_type CASCADE;
 
 -- ---------- Dimensions ----------
-CREATE VIEW mart.dim_hotel AS
+CREATE MATERIALIZED VIEW mart.dim_hotel AS
 SELECT DENSE_RANK() OVER (ORDER BY hotel) AS hotel_key,
        hotel                              AS hotel_name
 FROM (SELECT DISTINCT hotel FROM staging.stg_bookings) h;
@@ -86,3 +86,9 @@ JOIN mart.dim_channel      ch ON ch.market_segment = b.market_segment
                              AND ch.distribution_channel = b.distribution_channel
 JOIN mart.dim_booking_type bt ON bt.customer_type = b.customer_type
                              AND bt.deposit_type = b.deposit_type;
+
+
+CREATE UNIQUE INDEX ON mart.fact_bookings (booking_id);
+CREATE INDEX ON mart.fact_bookings (arrival_date_key);
+CREATE INDEX ON mart.fact_bookings (country_code);
+CREATE INDEX ON mart.fact_bookings (channel_key);
